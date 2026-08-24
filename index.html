@@ -335,6 +335,7 @@
   }
   .hero-inner{position:relative;z-index:1;}
   .hero .eyebrow{color:var(--gold-bright);}
+  .hero .eyebrow::before{color:var(--gold-bright);}
   .hero-grid{
     display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;margin-top:22px;
   }
@@ -376,10 +377,22 @@
   /* ---------- Section shells ---------- */
   section{padding:88px 0;}
   .section-head{max-width:640px;margin-bottom:52px;}
-  .section-head h2{font-size:clamp(28px,3.4vw,40px);margin-top:10px;}
+  .eyebrow::before{
+    content:'✦';display:inline-block;margin-right:8px;color:var(--wine);font-size:11px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,40px);margin-top:10px;padding-bottom:18px;position:relative;
+  }
+  .section-head h2::after{
+    content:'';position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:2px;
+    background:linear-gradient(90deg, var(--wine) 0 26px, transparent 26px 34px, var(--emerald) 34px 64px);
+  }
   .section-head p{font-size:16px;line-height:1.6;color:var(--page-text-soft);margin-top:14px;}
   .on-ink{background:var(--ink);color:var(--ivory);}
   .on-ink .section-head p{color:rgba(246,240,228,0.72);}
+  .on-ink .eyebrow::before{color:var(--gold-bright);}
+  .on-ink .section-head h2::after{background:var(--gold-bright);}
+  .video-bg-content .eyebrow::before{color:var(--gold-bright);}
   .on-dim{background:var(--page-bg-dim);}
 
   /* ---------- Craft process (connected two-colour stepper) ---------- */
@@ -423,15 +436,28 @@
   .product-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
   }
-  @media (max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:620px){.product-grid{grid-template-columns:1fr;}}
+  .product-grid .product-card:first-child{grid-column:span 2;}
+  .product-grid .product-card:first-child .swatch{aspect-ratio:21/9;}
+  @media (max-width:900px){
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .product-grid .product-card:first-child{grid-column:span 2;}
+    .product-grid .product-card:first-child .swatch{aspect-ratio:16/9;}
+  }
+  @media (max-width:620px){
+    .product-grid{grid-template-columns:1fr;}
+    .product-grid .product-card:first-child .swatch{aspect-ratio:4/3;}
+  }
   .product-card{
     background:var(--card-bg);border:1px solid var(--line);border-radius:6px;
     overflow:hidden;display:flex;flex-direction:column;
     transition:box-shadow .2s ease, transform .2s ease;
   }
   .product-card:hover{box-shadow:0 14px 30px rgba(28,35,51,0.1);transform:translateY(-3px);}
-  .swatch{aspect-ratio:4/3;position:relative;overflow:hidden;cursor:pointer;}
+  .swatch{
+    aspect-ratio:4/3;position:relative;overflow:hidden;cursor:pointer;
+    margin:14px 14px 0;width:calc(100% - 28px);border-radius:3px;
+    box-shadow:0 0 0 1px var(--line);
+  }
   .swatch img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
   .product-card:hover .swatch img{transform:scale(1.05);}
   .product-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;}
@@ -492,9 +518,21 @@
   /* ---------- Testimonials ---------- */
   .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
   @media (max-width:860px){.testi-grid{grid-template-columns:1fr;}}
-  .testi-card{border:1px solid var(--line);border-radius:6px;padding:26px;background:var(--card-bg);}
-  .testi-quote{font-family:var(--font-display);font-style:italic;font-size:17px;line-height:1.5;color:var(--ink);}
-  .testi-who{font-family:var(--font-mono);font-size:12px;color:var(--page-text-soft);margin-top:16px;}
+  .testi-card{
+    border:1px solid var(--line);border-top:3px solid var(--wine);border-radius:2px;
+    padding:30px 26px 26px;background:var(--card-bg);position:relative;
+  }
+  .testi-card:nth-child(2){border-top-color:var(--emerald);}
+  .testi-card::before{
+    content:'\201C';position:absolute;top:-6px;left:20px;
+    font-family:var(--font-display);font-size:56px;line-height:1;
+    color:var(--line);font-style:italic;
+  }
+  .testi-quote{font-family:var(--font-display);font-style:italic;font-size:17px;line-height:1.5;color:var(--page-text);position:relative;z-index:1;}
+  .testi-who{
+    font-family:var(--font-mono);font-size:12px;color:var(--page-text-soft);margin-top:18px;
+    padding-top:14px;border-top:1px solid var(--line);
+  }
 
   /* ---------- About ---------- */
   .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
@@ -502,7 +540,10 @@
   .gujarati-about{font-family:var(--font-mono);font-size:13px;color:var(--wine);margin-top:8px;}
   .founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-self:start;}
   .founder-card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card-bg);}
-  .founder-photo{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+  .founder-photo{
+    width:calc(100% - 28px);aspect-ratio:3/4;object-fit:cover;display:block;
+    margin:14px 14px 0;border-radius:3px;box-shadow:0 0 0 1px var(--line);
+  }
   .founder-name{font-size:16.5px;margin:14px 16px 2px;}
   .founder-title{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--gold);margin:0 16px 14px;}
   @media (max-width:520px){.founders-grid{grid-template-columns:1fr 1fr;gap:12px;}}
